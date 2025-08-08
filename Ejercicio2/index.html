@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section>
+        <form action="#">
+            <div class="form-group">
+                <input type="text" id="pantalla" placeholder="0">
+            </div>
+            <div class="form-group">
+                <div class="div1">
+                    <button class="draw"  onclick="limpiar()" >AC</button>
+                </div>
+                <div class="div2">
+                    <button class="draw" onclick="limpiar()" >Borrar</button>
+                </div>
+                <div class="div3">
+                    <button class="draw" onclick="calcularFactorial()"  title="Factorizar">x!</button>
+                </div>
+                <div class="div4">
+                    <button class="draw" onclick="setOperacion('dividir')" >/</button>
+                </div>
+                <div class="div5">
+                    <button class="draw" onclick="setOperacion('multiplicar')" >X</button>
+                </div>
+                <div class="div6">
+                    <button class="draw" onclick="setOperacion('restar')" >-</button>
+                </div>
+                <div class="div7">
+                    <button class="draw" onclick="setOperacion('sumar')" >+</button>
+                </div>
+                <div class="div8">
+                    <button class="color" onclick="calcular()" >=</button>
+                </div>
+                <div class="div9">
+                    <button onclick="agregar('.')" >.</button>
+                </div>
+                <div class="div10">
+                    <button onclick="agregar('7')" >7</button>
+                </div>
+                <div class="div11">
+                    <button onclick="agregar('8')" >8</button>
+                </div>
+                <div class="div12">
+                    <button onclick="agregar('9')" >9</button>
+                </div>
+                <div class="div13">
+                    <button onclick="agregar('4')" >4</button>
+                </div>
+                <div class="div14">
+                    <button onclick="agregar('5')" >5</button>
+                </div>
+                <div class="div15">
+                    <button onclick="agregar('6')" >6</button>
+                </div>
+                <div class="div16">
+                    <button onclick="agregar('1')" >1</button>
+                </div>
+                <div class="div17">
+                    <button onclick="agregar('2')" >2</button>
+                </div>
+                <div class="div18">
+                    <button onclick="agregar('3')" >3</button>
+                </div>
+                <div class="div21">
+                    <button onclick="agregar('0')" >0</button>
+                </div>
+                <div class="div22">
+                    <button onclick="calculaPotencia()"class="draw" title="Potencia">^</button>
+                </div>
+            </div>
+        </form>
+    </section>
+</body>
+<script>
+    // Ejercicio 2: Calculadora
+    // Implementación de una calculadora básica con operaciones de suma, resta, multiplicación, etc.
+    class Calculadora{
+        // Constructor de la clase calculadora
+        sumar(a, b) {
+            return a + b;
+        }
+        // Métodos para realizar las operaciones básicas
+        restar(a, b) {
+            return a - b;
+        }
+        multiplicar(a, b) {
+            return a * b;
+        }
+        dividir(a, b) {
+            if (b === 0) {
+                alert("Error No se puede dividir por cero");
+                return null;
+            }
+            return a / b;
+        }
+        potencia(a, b) {
+            return Math.pow(a, b);
+        }
+        factorial(n) {
+            if (n < 0) {
+                alert("Error: El factorial no está definido para números negativos.");
+                return null;
+            }
+            if (n === 0 || n === 1) {
+                return 1;
+            }
+            let resultado = 1;
+            for (let i = 2; i <= n; i++) {
+                resultado *= i;
+            }
+            return resultado;
+        }
+
+    }
+    // Instancia de la clase calculadora
+    const calculadora= new Calculadora();
+    // Variables para manejar la pantalla y las operaciones
+    let pantalla = document.getElementById('pantalla');
+    let operacionActual = '';
+    let valorAnterior = '';
+    let operacion = null;
+
+    // Funciones para manejar las operaciones de la calculadora
+    function agregar(valor){
+        pantalla.value += valor;
+    }
+    function setOperacion(op){
+        valorAnterior = pantalla.value;
+        pantalla.value = '';
+        operacion = op;
+    }
+
+    function calcular(){
+        const valorActual = pantalla.value;
+        let resultado;
+
+        const a = parseFloat(valorAnterior);
+        const b = parseFloat(valorActual);
+
+        // Validación de entrada
+        switch (operacion){
+            case 'sumar':
+                resultado = calculadora.sumar(a, b);
+                break;
+            case 'restar':
+                resultado = calculadora.restar(a, b);
+                break;
+            case 'multiplicar':
+                resultado = calculadora.multiplicar(a, b);
+                break;
+            case 'dividir':
+                resultado = calculadora.dividir(a, b);
+                break;
+
+            case 'potencia':
+                resultado = calculadora.potencia(a, b);
+                break;
+        }
+        pantalla.value = resultado !== null ? resultado : '';
+        operacion = null;
+    }
+    // Función para calcular la potencia
+    function calculaPotencia (){
+        valorAnterior = pantalla.value;
+        pantalla.value = '';
+        operacion = 'potencia';
+    }
+    // Función para calcular el factorial
+    function calcularFactorial(){
+        const valor = parseInt(pantalla.value);
+        const resultado = calculadora.factorial(valor);
+        pantalla.value = resultado !== null ? resultado : '';
+    }
+    
+    function limpiar(){
+        pantalla.value = '';
+        operacion = null;
+        valorAnterior = '';
+    }
+
+</script>
+</html>
